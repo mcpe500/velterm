@@ -1,0 +1,260 @@
+/* Velterm - Minimal Terminal Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0d1117;
+    --bg-terminal: #1e1e1e;
+    --text-color: #c9d1d9;
+    --accent: #58a6ff;
+    --border: #30363d;
+    --sidebar-bg: #161b22;
+    --btn-bg: #21262d;
+    --btn-hover: #30363d;
+    --danger: #f85149;
+    --success: #3fb950;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+    --font-size: 13px;
+    --cell-width: 8px;
+    --cell-height: 17px;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-dark);
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    font-size: var(--font-size);
+}
+
+#app {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* ─── Sidebar ─────────────────────────────────────────────────────────────── */
+
+#sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+#connect-form h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    color: #8b949e;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+#connect-btn,
+#disconnect-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+#connect-btn {
+    background: var(--accent);
+    color: #fff;
+}
+
+#connect-btn:hover:not(:disabled) {
+    background: #79c0ff;
+}
+
+#connect-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#disconnect-btn {
+    background: var(--danger);
+    color: #fff;
+}
+
+#disconnect-btn:hover:not(:disabled) {
+    background: #ff6b61;
+}
+
+#disconnect-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ─── Terminal Root ───────────────────────────────────────────────────────── */
+
+#terminal-root {
+    flex: 1;
+    position: relative;
+    background: var(--bg-terminal);
+    overflow: hidden;
+}
+
+#terminal-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ─── Status Bar ───────────────────────────────────────────────────────────── */
+
+#status-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.7);
+    font-size: 11px;
+    color: #8b949e;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+#status-conn {
+    font-size: 10px;
+}
+
+/* ─── Mobile Toolbar ─────────────────────────────────────────────────────── */
+
+#mobile-toolbar {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    padding: 8px;
+    background: rgba(22, 27, 34, 0.95);
+    display: none;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+}
+
+.tb-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    background: var(--btn-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.tb-btn:hover {
+    background: var(--btn-hover);
+}
+
+.tb-btn:active {
+    background: var(--border);
+}
+
+/* Show toolbar on touch devices */
+@media (pointer: coarse) {
+    #mobile-toolbar {
+        display: flex;
+    }
+}
+
+/* ─── Hidden Input (Mobile Keyboard) ──────────────────────────────────────── */
+
+#hidden-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #484f58;
+}
+
+/* ─── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+    #sidebar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 100;
+        transform: translateX(-100%);
+        transition: transform 0.2s;
+    }
+    
+    #sidebar.open {
+        transform: translateX(0);
+    }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Velterm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div id="terminal-root">
+            <canvas id="terminal-canvas"></canvas>
+            <div id="mobile-toolbar"></div>
+            <div id="status-bar">
+                <span id="status-host"></span>
+                <span id="status-conn"></span>
+            </div>
+        </div>
+        <aside id="sidebar">
+            <div id="connect-form">
+                <h2>Velterm</h2>
+                <div class="form-group">
+                    <label for="host">Host</label>
+                    <input type="text" id="host" placeholder="example.com" value="127.0.0.1">
+                </div>
+                <div class="form-group">
+                    <label for="port">Port</label>
+                    <input type="number" id="port" placeholder="22" value="22">
+                </div>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="user">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label for="auth-type">Auth Type</label>
+                    <select id="auth-type">
+                        <option value="password">Password</option>
+                        <option value="key">SSH Key</option>
+                    </select>
+                </div>
+                <div class="form-group" id="key-file-group" style="display:none;">
+                    <label for="key-path">Private Key Path</label>
+                    <input type="text" id="key-path" placeholder="~/.ssh/id_rsa">
+                </div>
+                <button id="connect-btn">Connect</button>
+                <button id="disconnect-btn" disabled>Disconnect</button>
+            </div>
+        </aside>
+    </div>
+    <!-- Hidden input for mobile keyboard -->
+    <input type="text" id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" disabled>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
